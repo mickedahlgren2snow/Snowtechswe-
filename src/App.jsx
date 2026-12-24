@@ -475,4 +475,87 @@
                 </div>
                 <input
                   type="text"
+                  placeholder="Symptom (vad händer / vilket larm visas?)"
+                  value={newEntry.symptom}
+                  onChange={(e) =>
+                    setNewEntry((p) => ({ ...p, symptom: e.target.value }))
+                  }
+                  className={`w-full rounded-lg border px-3 py-2 text-sm ${inputBg}`}
+                />
+                <textarea
+                  rows={2}
+                  required
+                  placeholder="Åtgärd / lösning / uppmätt värde..."
+                  value={newEntry.solution}
+                  onChange={(e) =>
+                    setNewEntry((p) => ({ ...p, solution: e.target.value }))
+                  }
+                  className={`w-full rounded-lg border px-3 py-2 text-sm ${inputBg}`}
+                />
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setShowAddForm(false)}
+                    className="text-sm px-3 py-1.5 rounded-lg text-slate-400 hover:text-slate-200"
+                  >
+                    Avbryt
+                  </button>
+                  <button
+                    type="submit"
+                    className="bg-cyan-500 text-slate-950 font-semibold text-sm px-4 py-1.5 rounded-lg"
+                  >
+                    Spara anteckning
+                  </button>
+                </div>
+              </form>
+            )}
+
+            <div className="space-y-3">
+              {filteredKnowledge.length === 0 ? (
+                <div className={`rounded-xl border p-8 text-center text-sm text-slate-400 ${cardBg}`}>
+                  Inga anteckningar matchar din sökning.
+                </div>
+              ) : (
+                filteredKnowledge.map((item) => (
+                  <article
+                    key={item.id}
+                    className={`rounded-xl border p-4 space-y-1.5 ${cardBg}`}
+                  >
+                    <div className="flex items-start justify-between gap-2">
+                      <div>
+                        <span className="text-[11px] font-medium px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-400">
+                          {item.system}
+                        </span>
+                        <h3 className="font-semibold text-sm mt-1.5">
+                          {item.title}
+                        </h3>
+                      </div>
+                      <button
+                        onClick={() => handleDeleteEntry(item.id)}
+                        className="p-1.5 text-slate-500 hover:text-rose-400 rounded"
+                        title="Ta bort"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                    {item.symptom && (
+                      <p className="text-xs text-slate-400">
+                        <span className="font-medium text-slate-300">
+                          Symptom:
+                        </span>{' '}
+                        {item.symptom}
+                      </p>
+                    )}
+                    <p className="text-sm pt-1 flex items-start gap-1.5">
+                      <ChevronRight className="w-4 h-4 text-cyan-500 shrink-0 mt-0.5" />
+                      <span>{item.solution}</span>
+                    </p>
+                  </article>
+                ))
+              )}
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
       
